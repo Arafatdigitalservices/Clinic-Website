@@ -1,0 +1,386 @@
+{
+  "entities": {
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Complete website configuration including branding, homepage banners, about section, contact details, SEO metadata, navigation, and footer.",
+      "type": "object",
+      "properties": {
+        "clinicName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "logoUrl": { "type": "string", "maxLength": 500000 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "heroBadge": { "type": "string", "maxLength": 120 },
+        "heroHeadline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "heroPrimaryCta": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "heroSecondaryCta": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "heroImageUrl": { "type": "string", "maxLength": 500000 },
+        "announcementBanner": { "type": "string", "maxLength": 240 },
+        "announcementActive": { "type": "boolean" },
+        "aboutTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "aboutIntro": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "mission": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "vision": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "facilitiesSummary": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "whyChooseUs": { "type": "array" },
+        "facilityImageUrl": { "type": "string", "maxLength": 500000 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 250 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "whatsapp": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "hoursWeekdays": { "type": "string", "maxLength": 80 },
+        "hoursSaturday": { "type": "string", "maxLength": 80 },
+        "hoursSunday": { "type": "string", "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "socialFacebook": { "type": "string", "maxLength": 250 },
+        "socialInstagram": { "type": "string", "maxLength": 250 },
+        "socialLinkedin": { "type": "string", "maxLength": 250 },
+        "socialTwitter": { "type": "string", "maxLength": 250 },
+        "seoTitle": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "seoDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "ogTitle": { "type": "string", "maxLength": 120 },
+        "ogDescription": { "type": "string", "maxLength": 300 },
+        "navLinks": { "type": "array" },
+        "footerDescription": { "type": "string", "maxLength": 350 },
+        "footerCopyright": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clinicName",
+        "tagline",
+        "logoUrl",
+        "primaryColor",
+        "accentColor",
+        "heroBadge",
+        "heroHeadline",
+        "heroSubtitle",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "heroImageUrl",
+        "announcementBanner",
+        "announcementActive",
+        "aboutTitle",
+        "aboutIntro",
+        "mission",
+        "vision",
+        "facilitiesSummary",
+        "whyChooseUs",
+        "facilityImageUrl",
+        "address",
+        "city",
+        "phone",
+        "whatsapp",
+        "email",
+        "hoursWeekdays",
+        "hoursSaturday",
+        "hoursSunday",
+        "lat",
+        "lng",
+        "socialFacebook",
+        "socialInstagram",
+        "socialLinkedin",
+        "socialTwitter",
+        "seoTitle",
+        "seoDescription",
+        "ogTitle",
+        "ogDescription",
+        "navLinks",
+        "footerDescription",
+        "footerCopyright",
+        "updatedAt"
+      ]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Administrator or staff user profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "avatarUrl": { "type": "string", "maxLength": 500000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "phone", "avatarUrl", "createdAt", "updatedAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "RBAC role assignment keyed by Firebase Auth UID (SUPER_ADMIN, CLINIC_ADMIN, EDITOR).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "CLINIC_ADMIN", "EDITOR"] },
+        "active": { "type": "boolean" },
+        "assignedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "active", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "RoleInvite": {
+      "title": "RoleInvite",
+      "description": "Pre-authorized role assignment by normalized email key managed exclusively by Super Admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "CLINIC_ADMIN", "EDITOR"] },
+        "assignedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "role", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Medical department and clinical service offered by MediCare Premium Clinic.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "shortDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "fullDescription": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "durationMinutes": { "type": "number" },
+        "consultationFee": { "type": "number" },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "shortDescription",
+        "fullDescription",
+        "durationMinutes",
+        "consultationFee",
+        "iconName",
+        "imageUrl",
+        "featured",
+        "active",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Specialist physician profile with credentials, experience, and consultation schedule.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "specialization": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "departmentId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 100 },
+        "qualifications": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "experienceYears": { "type": "number" },
+        "consultationFee": { "type": "number" },
+        "consultationDays": { "type": "string", "maxLength": 120 },
+        "consultationHours": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "languages": { "type": "string", "maxLength": 150 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "specialization",
+        "departmentId",
+        "departmentName",
+        "qualifications",
+        "experienceYears",
+        "consultationFee",
+        "consultationDays",
+        "consultationHours",
+        "bio",
+        "languages",
+        "imageUrl",
+        "available",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment request saved to Firestore and managed by clinic administrators.",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "pattern": "^MC-[A-Z0-9]{6,10}$", "maxLength": 20 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "patientEmail": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "maxLength": 120 },
+        "patientPhone": { "type": "string", "pattern": "^[0-9+\\-\\s()]{7,25}$", "maxLength": 25 },
+        "departmentId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 100 },
+        "doctorId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "preferredDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "preferredTime": { "type": "string", "maxLength": 20 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "patientUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingRef",
+        "patientName",
+        "patientEmail",
+        "patientPhone",
+        "departmentId",
+        "departmentName",
+        "doctorId",
+        "doctorName",
+        "preferredDate",
+        "preferredTime",
+        "message",
+        "status",
+        "adminNotes",
+        "patientUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Attributable patient testimonial managed by clinic administrators.",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "patientContext": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "departmentName": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "rating": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "patientName",
+        "patientContext",
+        "departmentName",
+        "quote",
+        "rating",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Patient or visitor inquiry submitted via the website contact form.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "senderEmail": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "maxLength": 120 },
+        "senderPhone": { "type": "string", "maxLength": 25 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["unread", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderName",
+        "senderEmail",
+        "senderPhone",
+        "subject",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Clinic media image uploaded or registered via the admin media manager.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["clinic", "doctor", "service", "general"] },
+        "url": { "type": "string", "maxLength": 500000 },
+        "mimeType": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "url", "mimeType", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable audit log of administrative actions across the clinic website.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["SUPER_ADMIN", "CLINIC_ADMIN", "EDITOR"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/website_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Public website branding, content, SEO, navigation, and contact configuration."
+    },
+    "/profiles/{uid}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "User profile records keyed by Firebase Auth UID."
+    },
+    "/user_roles/{uid}": {
+      "schema": { "$ref": "#/entities/UserRole" },
+      "description": "RBAC role assignments keyed by Firebase Auth UID."
+    },
+    "/role_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/RoleInvite" },
+      "description": "Pre-authorized role invitations managed by Super Admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Medical services and clinical departments."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Specialist doctors directory."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointment booking requests."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Patient testimonials displayed on the clinic site."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Website contact form inquiries."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Uploaded and managed clinic imagery."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only audit trail of admin actions."
+    }
+  }
+}

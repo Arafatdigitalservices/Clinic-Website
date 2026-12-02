@@ -1,0 +1,8 @@
+{
+  "name": "MediCare Premium Clinic",
+  "description": "Modern multi-specialty healthcare clinic website with online appointment booking, specialist directory, interactive Google Maps location, and secure admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
